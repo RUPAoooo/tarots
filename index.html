@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>Tarot Salon — Discover Your Destiny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"></div><div class="stars" id="stars"></div>
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome"><span class="brand-mark">✧</span> TAROT SALON</a>
+  <div class="top-actions">
+    <button id="soundToggle" class="icon-btn" aria-label="サウンド切替">♫ <span> SOUND</span></button>
+    <button id="restartTop" class="icon-btn">↺ <span> RESTART</span></button>
+  </div>
+</header>
+<main>
+  <section id="welcome" class="screen active">
+    <div class="hero-kicker">✦ A MOMENT WITH THE UNIVERSE ✦</div>
+    <h1>Discover Your<br><em>Destiny</em></h1>
+    <p class="tagline">Discover the Message Written in the Stars.</p>
+    <div class="hero-card-wrap">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-card card-back large-card"><div class="back-pattern"><span>✧</span><b>☾</b><span>✧</span></div></div>
+    </div>
+    <p class="intro">静かな夜に、心の声に耳を澄ませて。<br>あなたのための一枚が、ここで待っています。</p>
+    <button class="gold-button" id="beginBtn">BEGIN YOUR READING <span>✦</span></button>
+    <div class="small-note">TAKE A BREATH · SET AN INTENTION · BEGIN</div>
+  </section>
+
+  <section id="theme" class="screen">
+    <div class="section-kicker">STEP 01 — YOUR QUESTION</div>
+    <h2>何について占いますか？</h2><p class="section-sub">心に浮かぶテーマをひとつ選んでください。</p>
+    <div class="theme-grid" id="themeGrid"></div>
+    <button class="text-button back-button" data-back="welcome">← 戻る</button>
+  </section>
+
+  <section id="spread" class="screen">
+    <div class="section-kicker">STEP 02 — THE SPREAD</div>
+    <h2>占いの方法を選ぶ</h2><p class="section-sub">知りたいことに合わせて、カードの枚数を選びましょう。</p>
+    <div class="spread-grid">
+      <button class="spread-card" data-spread="one"><span class="spread-art one-art"><i></i></span><strong>ONE CARD</strong><b>ワンカード</b><small>今のあなたへのメッセージ</small></button>
+      <button class="spread-card" data-spread="three"><span class="spread-art three-art"><i></i><i></i><i></i></span><strong>THREE CARDS</strong><b>スリーカード</b><small>過去・現在・未来を読み解く</small></button>
+      <button class="spread-card" data-spread="celtic"><span class="spread-art ten-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>CELTIC CROSS</strong><b>ケルト十字</b><small>状況を多角的に読み解く本格鑑定</small></button>
+    </div>
+    <button class="text-button back-button" data-back="theme">← 戻る</button>
+  </section>
+
+  <section id="shuffle" class="screen">
+    <div class="section-kicker">STEP 03 — SHUFFLE THE DECK</div>
+    <h2>カードをシャッフル</h2><p class="section-sub">カードの束を左右にドラッグして、心のままに混ぜてください。</p>
+    <div class="shuffle-instruction"><span class="pulse-dot"></span><span id="shuffleHint">カードを左右にドラッグ、またはボタンを押してください。</span></div>
+    <div class="deck-stage" id="deckStage" aria-label="シャッフルするタロットカード"></div>
+    <div class="shuffle-controls"><button class="outline-button" id="shuffleBtn">✧ SHUFFLE ✧</button><button class="gold-button compact" id="readyBtn" disabled>カードを選ぶ <span>→</span></button></div>
+    <div class="shuffle-count" id="shuffleCount">SHUFFLES · 0</div>
+    <button class="text-button back-button" data-back="spread">← 戻る</button>
+  </section>
+
+  <section id="draw" class="screen">
+    <div class="section-kicker">STEP 04 — CHOOSE YOUR CARDS</div>
+    <h2>心に響くカードを選んで</h2><p class="section-sub" id="drawSub">直感を信じて、カードを選びましょう。</p>
+    <div class="draw-stage" id="drawStage"></div>
+    <div class="draw-progress" id="drawProgress"></div>
+    <button class="text-button back-button" data-back="shuffle">← シャッフルに戻る</button>
+  </section>
+
+  <section id="reveal" class="screen">
+    <div class="section-kicker">STEP 05 — YOUR CARDS</div>
+    <h2>あなたへのメッセージ</h2><p class="section-sub">カードが示す物語を、ゆっくり紐解いていきましょう。</p>
+    <div id="resultCards" class="result-cards"></div>
+    <button class="gold-button" id="interpretBtn">鑑定結果を読む <span>✦</span></button>
+  </section>
+
+  <section id="reading" class="screen">
+    <div class="section-kicker">YOUR PERSONAL READING</div>
+    <h2>星が告げるメッセージ</h2>
+    <div id="readingContent" class="reading-content"></div>
+    <div class="reading-actions"><button class="outline-button" id="againBtn">もう一度占う ↺</button></div>
+    <p class="disclaimer">このリーディングは自己理解や気づきのためのエンターテインメントです。未来や健康・金銭に関する結果を保証するものではありません。</p>
+  </section>
+</main>
+<footer>✧ TAROT SALON <span>·</span> THE UNIVERSE WHISPERS</footer>
+<script src="js/app.js"></script>
+</body></html>

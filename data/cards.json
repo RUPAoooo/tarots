@@ -1,0 +1,12 @@
+{
+  "deck_size": 78,
+  "major_arcana": 22,
+  "minor_arcana": 56,
+  "suits": [
+    "Wands",
+    "Cups",
+    "Swords",
+    "Pentacles"
+  ],
+  "note": "The full card catalog and Japanese interpretations are defined in js/app.js in this prototype."
+}
